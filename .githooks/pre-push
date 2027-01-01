@@ -1,0 +1,17 @@
+#!/data/user/0/ai.antigem/files/usr/bin/bash
+set -euo pipefail
+umask 077
+
+AUDIT_SCRIPT="${AUDIT_SCRIPT:-${TMPDIR:-/tmp}/audit_canonical_repos.sh}"
+TOP_LEVEL="$(git rev-parse --show-toplevel)"
+PARENT_DIR="$(dirname "$TOP_LEVEL")"
+
+export BLAZIFY_DIR="${BLAZIFY_DIR:-$PARENT_DIR/blazify}"
+export MINI_APP_DIR="${MINI_APP_DIR:-$PARENT_DIR/ez_mini_app}"
+
+if [ ! -x "$AUDIT_SCRIPT" ]; then
+  printf '[ERROR] Audit script not executable at %s\n' "$AUDIT_SCRIPT" >&2
+  exit 1
+fi
+
+"$AUDIT_SCRIPT" --strict
