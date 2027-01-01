@@ -1,4 +1,3 @@
-```markdown
 # ez_API
 
 Production-ready Node.js REST API with real-time WebSocket sync,
@@ -221,4 +220,3 @@ services:
 ## License
 
 MIT
-```
